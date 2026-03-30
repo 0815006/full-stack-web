@@ -1,0 +1,34 @@
+# --- IDE & OS ---
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.DS_Store
+Thumbs.db
+
+# --- Backend (Java/Maven) ---
+**/target/
+**/*.class
+**/mvnw
+**/mvnw.cmd
+**/.mvn/wrapper/maven-wrapper.jar
+
+# --- Frontend (Node/Vue) ---
+**/node_modules/
+**/dist/
+**/dist-ssr/
+**/*.local
+**/npm-debug.log*
+**/yarn-debug.log*
+**/yarn-error.log*
+**/pnpm-debug.log*
+
+# --- Docker ---
+.docker/
+mysql_data/
+
+# --- Temporary Files ---
+*.tmp
+*.bak
+*.swp
