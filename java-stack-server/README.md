@@ -37,19 +37,41 @@ src/main/java/com/stack
 *   Redis 7.2+
 
 ### 2. 数据库配置
-修改 `src/main/resources/application.yml` 中的数据库连接信息：
-```yaml
-spring:
-  datasource:
-    url: jdbc:mysql://localhost:3306/stack_db?createDatabaseIfNotExist=true
-    username: root
-    password: your_password
-```
+修改 `src/main/resources/application.yml` 中的数据库连接信息。
 
-### 3. 启动应用
-```bash
-mvn clean spring-boot:run
-```
+### 3. 常用 Maven 命令
+*   **启动应用**：`mvn clean spring-boot:run`
+*   **数据库修复**：`mvn flyway:repair` (当 SQL 校验和不匹配时使用)
+*   **查看数据库状态**：`mvn flyway:info`
+*   **构建分层 JAR**：`mvn clean package` (生成支持 Docker 分层构建的 JAR)
+
+## 📊 监控与运维 (Spring Boot Actuator)
+
+本项目集成了 Actuator 监控组件，可实时查看应用健康状态和性能指标。
+
+### 1. 核心端点
+*   **健康检查**：[http://localhost:8080/actuator/health](http://localhost:8080/actuator/health)
+    *   可查看数据库、Redis、磁盘空间等健康状态。
+*   **版本信息**：[http://localhost:8080/actuator/info](http://localhost:8080/actuator/info)
+    *   已集成 Git Commit ID，可直接看到当前运行的代码版本。
+*   **性能指标**：[http://localhost:8080/actuator/metrics](http://localhost:8080/actuator/metrics)
+    *   可查看内存、CPU、虚拟线程等详细指标。
+
+### 2. 虚拟线程监控
+建议通过 Actuator 监控虚拟线程的状态，确保在高并发场景下系统的稳健性。
+
+##  容器化与部署 (2026 稳健版)
+
+### 1. Docker 分层构建
+本项目 `Dockerfile` 采用了三阶段构建，利用 `layertools` 提取 JAR 分层。
+*   **优势**：业务代码变动时，镜像构建仅需几秒。
+*   **启动方式**：使用 `JarLauncher` 引导，确保分层加载效率。
+
+### 2. 版本溯源
+打包后会自动生成 `target/classes/git.properties`，包含：
+*   `git.commit.id.abbrev`: 提交 ID 缩写
+*   `git.branch`: 当前分支
+*   `git.commit.time`: 提交时间
 
 ## 🔐 初始账号
 *   **用户名**：`admin`

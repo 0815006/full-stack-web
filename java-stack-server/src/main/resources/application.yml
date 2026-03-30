@@ -38,6 +38,19 @@ spring:
     virtual:
       enabled: true
 
+# 监控配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+  info:
+    git:
+      mode: full
+
 # Sa-Token 配置
 sa-token:
   token-name: Authorization
